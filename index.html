@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om Ji Tripathi | Survey Project</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #eff6ff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .radio-section {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .radio-item {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        #msg {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h2>Hi, I am Om Ji Tripathi</h2>
+        <p>This is a survey based project form, so please fill all the details carefully.</p>
+    </header>
+    
+    <form id="myWebForm">
+        <div class="input-group">
+            <label>Full Name:</label>
+            <input type="text" name="Full_Name" placeholder="Enter Your Name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Father's Name:</label>
+            <input type="text" name="Father_Name" placeholder="Father's Full Name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mother's Name:</label>
+            <input type="text" name="Mother_Name" placeholder="Mother's Full Name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Date of Birth:</label>
+            <input type="date" name="DOB" required>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number:</label>
+            <input type="tel" name="Phone_Number" placeholder="Enter Your Number" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email ID:</label>
+            <input type="email" name="email" placeholder="Enter Your email" required>
+        </div>
+
+        <div class="radio-section">
+            <p style="margin:0 0 10px 0; font-weight:bold; font-size: 0.9rem;">Education Level:</p>
+            <label class="radio-item"><input type="radio" value="class X" name="Class" required> Class X</label>
+            <label class="radio-item"><input type="radio" value="class XII" name="Class"> Class XII</label>
+            <label class="radio-item"><input type="radio" value="UG" name="Class"> UG</label>
+            <label class="radio-item"><input type="radio" value="PG" name="Class"> PG</label>
+        </div>
+
+        <div class="input-group">
+            <label>Feedback:</label>
+            <textarea name="feedback" placeholder="Your valuable feedback..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Data</button>
+        <span id="msg"></span>
+    </form>
+</div>
+
+<script>
+    
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzlu9cpRuh07MT42WTD96U9aoprhhu2UIlfarXhPCSbgrhwS71jAuWmvg6fr4pXv1Es/exec' 
+    const form = document.getElementById('myWebForm')
+    const msg = document.getElementById('msg')
+    const btn = document.getElementById('submitBtn')
+
+    form.addEventListener('submit', e => {
+        e.preventDefault()
+        
+        const userName = form['Full_Name'].value;
+        
+        btn.disabled = true
+        btn.innerHTML = "Submitting..."
+        
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                msg.style.color = "#059669"
+                msg.innerHTML = `Success! Thank you ${userName} for your submission.`
+                
+                setTimeout(() => { msg.innerHTML = ""; }, 6000)
+                form.reset()
+                btn.disabled = false
+                btn.innerHTML = "Submit Data"
+            })
+            .catch(error => {
+                msg.style.color = "#dc2626"
+                msg.innerHTML = "Error! Please try again."
+                btn.disabled = false
+                btn.innerHTML = "Submit Data"
+                console.error('Error!', error.message)
+            })
+    })
+</script>
+</body>
+</html>
